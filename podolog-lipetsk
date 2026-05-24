@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подолог в Липецке Дарья | Профессиональный уход за ногами</title>
+    <style>
+        :root {
+            --primary-color: #2c7a7b; /* Медицинский бирюзовый */
+            --secondary-color: #f0fdf4; /* Светлый фон */
+            --text-color: #333;
+            --light-text: #666;
+            --white: #ffffff;
+            --accent: #e53e3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #235c5d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 122, 123, 0.8), rgba(44, 122, 123, 0.8)), url('https://img.freepik.com/premium-photo/podiatry-doctor-treatment-feet-nails_443598-167.jpg?semt=ais_hybrid&w=740');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            border-radius: 10px;
+            object-fit: cover;
+            /* Заглушка для фото */
+            background-image: url('https://avatars.mds.yandex.net/get-ydo/3904573/2a00000184015b2cf126d8a2c09518c554ef/diploma');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Services */
+        .services {
+            background-color: var(--secondary-color);
+        }
+
+        .price-list {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .price-list th, .price-list td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-list th {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .price-list tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Advantages */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Reviews */
+        .reviews {
+            background-color: var(--secondary-color);
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Упрощение для мобильных */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Подолог Дарья /div>
+                <div class="nav-links">
+                    <a href="#about">Обо мне</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <a href="#contact" class="btn">Записаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Здоровые ноги без боли и проблем</h1>
+            <p>Ногтевой сервис, Маникюр, Педикюр, Инструктор, преподаватель (курсы), Подолог.</p>
+            <a href="#contact" class="btn">Записаться на приём</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>О специалисте</h2>
+            <div class="about-grid">
+                <div class="about-img"></div>
+                <div>
+                    <h3>Ваш подолог — Дарья</h3>
+                    <p>Сертифицированный специалист по медицинскому педикюру и подологии с опытом более 5 лет. Я закончила профильное учебное заведение с отличием и регулярно прохожу повышение квалификации в ведущих медицинских центрах России.</p>
+                    <p>Моя цель — не просто устранить проблему, а найти её причину и предотвратить повторное появление. Работаю с пациентами всех возрастов, включая людей с диабетом и варикозом.</p>
+					<p>- изготовление индивидуальных ортопедических стелек.
+- мед. образование;
+- более 1000 довольных клиентов;
+- вросший ноготь;
+- бородавки/мозоли/трещины;
+- грибок ногтей;
+- сбор анализов на исследование 
+- маникюр и педикюр любой сложности </p
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✅ Сертификаты международного образца</li>
+                        <li>✅ Более 1000 довольных пациентов</li>
+                        <li>✅ Только стерильные инструменты</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Услуги и цены</h2>
+            <table class="price-list">
+                <thead>
+                    <tr>
+                        <th>Услуга</th>
+                        <th>Описание</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Комплексный медицинский педикюр </td>
+                        <td>Обработка стоп, ногтей, удаление натоптышей, уход за кутикулой</td>
+                        <td>от 2000 ₽ Время 1 час 30 минут</td>
+                    </tr>
+                    <tr>
+                        <td>Лечение вросшего ногтя</td>
+                        <td>Безоперационные методы коррекции (скобы, пластины)</td>
+                        <td>от 2000 ₽ Время 1 час</td>
+                    </tr>
+                    <tr>
+                        <td>Диагностика грибковых поражений</td>
+                        <td>Осмотр, консультация, рекомендации по лечению</td>
+                        <td>от 800 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Уход за стопами при диабете</td>
+                        <td>Специальная щадящая методика для диабетической стопы</td>
+                        <td>от 1800 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Аппаратный маникюр</td>
+                        <td>Глубокая обработка кутикулы и ногтей без порезов</td>
+                        <td>от 1200 ₽</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; margin-top: 20px; color: var(--light-text);">* Цены могут меняться в зависимости от сложности случая. Точную стоимость уточняйте при записи.</p>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages">
+        <div class="container">
+            <h2>Почему выбирают меня</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Стерильность</h3>
+                    <p>Все инструменты проходят трехступенчатую обработку и автоклавирование по нормам СанПиН.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Без боли</h3>
+                    <p>Использую современные безболезненные методики и качественное оборудование.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Удобно</h3>
+                    <p>Кабинет расположен в центре Липецка, рядом с остановкой общественного транспорта.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Честные цены</h3>
+                    <p>Никаких скрытых платежей. Стоимость известна вам заранее до начала процедуры.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2>Отзывы пациентов</h2>
+            <div class="review-card">
+                <p>«Долго мучилась с вросшим ногтем, перепробовала много мастеров. Здесь решили проблему за один визит! Спасибо большое за аккуратность и спокойствие.»</p>
+                <strong>— Елена, 34 года</strong>
+            </div>
+            <div class="review-card">
+                <p>«Прохожу регулярный уход за стопами из-за диабета. Очень аккуратная работа, никаких осложнений, кожа становится мягкой и здоровой.»</p>
+                <strong>— Владимир Петрович, 67 лет</strong>
+            </div>
+            <div class="review-card">
+                <p>«Наконец-то нашла подолога в Липецке, которому доверяю. Рекомендую всем, кто ценит качество и безопасность.»</p>
+                <strong>— Мария, 28 лет</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Запишитесь на приём</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p><strong>📍 Адрес:</strong> г. Липецк, ул. Балмачных 11  </p>
+                    <p><strong>📞 Телефон:</strong> +7 (980) 251-83-39</p>
+                    <p><strong>💬 Мессенджеры:</strong> Max, Telegram</p>
+                    <p><strong>⏰ График работы:</strong><br>Пн-Пт: 9:00 – 19:00<br>Сб: 10:00 – 16:00<br>Вс: Выходной</p>
+                    <p>Звоните или пишите в любое удобное время для записи!</p>
+                </div>
+                <div class="contact-form">
+                    <form action="#" method="post">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Ваш телефон" required>
+                        <select>
+                            <option value="">Выберите услугу</option>
+                            <option value="pedicure">Медицинский педикюр</option>
+                            <option value="ingrown">Вросший ноготь</option>
+                            <option value="diabetes">Диабетическая стопа</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <textarea rows="4" placeholder="Комментарий (желаемое время, вопрос)"></textarea>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Подолог в Липецке. Все права защищены.</p>
+            <p>
+                <a href="#">Политика конфиденциальности</a> | 
+                <a href="#">Лицензия</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
